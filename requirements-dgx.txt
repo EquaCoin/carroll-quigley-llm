@@ -1,0 +1,33 @@
+# 🎓 Requirements per DGX Spark (ARM64 + NVIDIA GB10)
+# CUDA 12.6 compatible - sm_121 architecture
+
+# PyTorch per ARM64 + CUDA 12.x
+# Nota: Installare con: pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126
+torch>=2.5.0
+
+# Transformers - versione stabile senza dipendenze da apex
+transformers>=4.45.0,<5.0.0
+
+# Training libraries
+peft>=0.12.0
+trl>=0.11.0
+datasets>=2.20.0
+accelerate>=0.34.0
+bitsandbytes>=0.43.0
+
+# Per RAG
+sentence-transformers>=3.0.0
+faiss-cpu>=1.8.0
+
+# Per PDF processing
+pypdf>=4.0.0
+pdfplumber>=0.11.0
+
+# Utility
+numpy>=1.26.0
+tqdm>=4.66.0
+colorama>=0.4.6
+scipy>=1.14.0
+
+# Disabilita apex (causa conflitti con alcune versioni di transformers)
+# Se apex è preinstallato nel sistema, viene ignorato

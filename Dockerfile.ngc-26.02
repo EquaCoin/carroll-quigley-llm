@@ -1,0 +1,33 @@
+# NVIDIA PyTorch Container 26.02
+# Supporto nativo per Blackwell (sm_120/sm_121)
+# PyTorch 2.11.0a0 + CUDA 13.1.1
+
+FROM nvcr.io/nvidia/pytorch:26.02-py3
+
+# 🔧 Variabili d'ambiente
+ENV TRANSFORMERS_NO_APEX=1
+ENV PYTHONUNBUFFERED=1
+
+# Verifica versioni
+RUN python3 -c "import torch; print(f'PyTorch: {torch.__version__}'); print(f'CUDA: {torch.version.cuda}'); print(f'Arch list: {torch.cuda.get_arch_list()}')"
+
+# Installa dipendenze aggiuntive
+RUN pip install --no-cache-dir \
+    transformers>=4.45.0,<5.0.0 \
+    peft>=0.12.0 \
+    trl>=0.11.0 \
+    datasets>=2.20.0 \
+    accelerate>=0.34.0 \
+    bitsandbytes>=0.43.0 \
+    sentencepiece \
+    protobuf \
+    scipy \
+    ninja \
+    colorama \
+    tqdm
+
+# Directory di lavoro
+WORKDIR /workspace/quigley
+
+# Default: bash
+CMD ["/bin/bash"]

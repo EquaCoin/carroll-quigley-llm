@@ -1,0 +1,66 @@
+# File esclusi dalla repository
+
+# Libri PDF (copyright)
+*.pdf
+CarrollQuigley-TragedyAndHope.pdf
+documents/**/*.pdf
+
+# Modelli ML pesanti
+*.gguf
+*.safetensors
+*.bin
+models/
+models/*/
+!models/.gitkeep
+
+# Dataset e indici generati (ricreabili)
+data/
+rag_db/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Docker
+docker-compose.override.yml
+
+# API Keys e secrets
+.env
+*.key
+*.pem
+secrets/
+
+# Training artifacts
+checkpoint-*/
+wandb/
+runs/
+outputs/
+llama.cpp-dgx/
+
+# Large directories
+models/
+v4_pipeline/
+temp_doc/
+*.log
+
